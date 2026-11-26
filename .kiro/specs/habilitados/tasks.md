@@ -94,7 +94,7 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
     - Al ser un job separado con `continue-on-error: true`, los hallazgos SAST solo avisan sin bloquear otros jobs
     - _Requisito: ninguno (extra opcional según diseño)_
 
-- [ ] 8. Checkpoint final
+- [x] 8. Checkpoint final
   - Ejecutar `npm test -- --coverage` y confirmar que toda la suite pasa con cobertura ≥ 80 %; verificar que el YAML de `.github/workflows/ci.yml` es válido; preguntar al usuario si surgen dudas.
   - _Requisitos: 4.1, 5.1, 6.1_
 

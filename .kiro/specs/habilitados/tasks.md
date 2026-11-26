@@ -6,8 +6,8 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
 
 ## Tasks
 
-- [ ] 1. Validación de entrada y límites (TDD)
-  - [ ] 1.1 Escribir tests de validación (criterios 2.1 a 2.7) en `tests/habilitados.test.js`
+- [x] 1. Validación de entrada y límites (TDD)
+  - [x] 1.1 Escribir tests de validación (criterios 2.1 a 2.7) en `tests/habilitados.test.js`
     - 2.1: cuerpo `{}` y cuerpo sin campo `aprobados` → 400 con `{ "error": ... }`
     - 2.2: `aprobados` como string, número y `null` → 400
     - 2.3: elementos no string (`[1, "1INF25"]`, `[null]`, `[{}]`) → 400
@@ -15,21 +15,21 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
     - 2.5: 101 y 150 códigos válidos → 400 en menos de 1000 ms (medir duración de la petición)
     - 2.6: cuerpo mayor a 10 kb → 413 con `{ "error": ... }` sin stack trace
     - 2.7: `Content-Type: application/json` con cuerpo `"{no json"` → 400
-    - Verificar con `npx jest tests/habilitados.test.js` que fallan en rojo
+    - Verificar con `npx jest tests/habilitados.test.js` que fallan en rojo (hecho: 13/14 en rojo; 2.7 ya respondía 400 por el parser)
     - _Requisitos: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
-  - [ ] 1.2 Configurar límite de cuerpo, parseo y middleware de errores en `src/app.js`
+  - [x] 1.2 Configurar límite de cuerpo, parseo y middleware de errores en `src/app.js`
     - Registrar `express.json({ limit: '10kb' })` como parser de cuerpos
     - Añadir, **inmediatamente después de registrar las rutas**, el middleware de errores genérico de cuatro parámetros `(err, req, res, next)`:
       - `err.type === 'entity.too.large'` → 413 `{ "error": "cuerpo demasiado grande" }`
       - `err.type === 'entity.parse.failed'` → 400 `{ "error": "cuerpo JSON inválido" }`
       - cualquier otro error → 500 `{ "error": "error interno" }` sin exponer `err.message` ni stack trace
     - _Requisitos: 2.6, 2.7, 3.1, 3.2_
-  - [ ] 1.3 Crear `src/routes/habilitados.js` con la validación del cuerpo
+  - [x] 1.3 Crear `src/routes/habilitados.js` con la validación del cuerpo
     - Validar presencia de `aprobados`, que sea arreglo, que cada elemento sea string que cumpla `^[0-9A-Z]{6}$` y que haya como máximo 100 elementos; responder 400 con `{ "error": "<mensaje>" }` según la tabla de errores del diseño
     - Delegar el cálculo en `src/services/habilitados.js` (creado en la tarea 2; en este paso puede responder 501/`[]` temporal hasta implementarlo)
     - Montar el router en `/habilitados` en `src/app.js`
     - _Requisitos: 2.1, 2.2, 2.3, 2.4, 2.5_
-  - [ ] 1.4 Verificar en verde
+  - [x] 1.4 Verificar en verde
     - Ejecutar `npm test` y confirmar que los tests de 1.1 pasan
     - _Requisitos: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
 

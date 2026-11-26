@@ -47,6 +47,20 @@
         "chatSessionId": "sess_33640b6d-11e5-47c8-87ff-011aca8dc04e",
         "timestamp": 1795730941520
       }
+    ],
+    "3. Middleware de errores genérico sin stack trace": [
+      {
+        "executionId": "7749435b-2457-437b-8271-385193c83821",
+        "chatSessionId": "sess_32864bd4-2deb-493a-9738-d825210af9b4",
+        "timestamp": 1795730976878
+      }
+    ],
+    "3.1 Escribir tests de errores no controlados en `tests/habilitados.test.js`": [
+      {
+        "executionId": "7749435b-2457-437b-8271-385193c83821",
+        "chatSessionId": "sess_32864bd4-2deb-493a-9738-d825210af9b4",
+        "timestamp": 1795730979002
+      }
     ]
   }
 }

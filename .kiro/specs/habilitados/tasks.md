@@ -54,8 +54,8 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
     - Ejecutar `npm test` y confirmar que todos los tests de las tareas 1 y 2 pasan
     - _Requisitos: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
 
-- [ ] 3. Middleware de errores genérico sin stack trace
-  - [ ] 3.1 Escribir tests de errores no controlados en `tests/habilitados.test.js`
+- [-] 3. Middleware de errores genérico sin stack trace
+  - [-] 3.1 Escribir tests de errores no controlados en `tests/habilitados.test.js`
     - 3.1: `jest.spyOn(repositorio, 'listar').mockImplementation(() => { throw new Error('falla') })` en una petición a `POST /habilitados` → 500 con exactamente `{ "error": "error interno" }`; restaurar el mock con `mockRestore()` al final del test
     - 3.2: en las respuestas de 2.4, 2.6, 2.7 y 3.1, el cuerpo serializado no contiene la secuencia `"at "` ni rutas de archivo del sistema (p. ej. `src/`, `src\`, `t:\`)
     - _Requisitos: 3.1, 3.2_

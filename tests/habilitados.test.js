@@ -274,3 +274,82 @@ describe('Métodos distintos de POST → 404', () => {
     }
   );
 });
+// ─── Tarea 3: Middleware de errores genérico sin stack trace ────────────────
+
+// Requisito 3.1 – error no controlado → 500 { "error": "error interno" }
+describe('Requisito 3.1 – error no controlado → 500 con mensaje fijo', () => {
+  afterEach(() => {
+    repositorio.listar.mockRestore();
+  });
+
+  test('fallo del repositorio → 500 con exactamente { "error": "error interno" }', async () => {
+    jest
+      .spyOn(repositorio, 'listar')
+      .mockImplementation(() => {
+        throw new Error('falla');
+      });
+
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados: [] });
+
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ error: 'error interno' });
+  });
+});
+
+// Requisito 3.2 – sin stack traces ni rutas de archivo en errores
+describe('Requisito 3.2 – cuerpos de error sin stack ni rutas de archivo', () => {
+  const SERPIENTES = ['at ', 'src/', 'src\\', 't:\\'];
+
+  function sinInfoInterna(cuerpo) {
+    const serializado = JSON.stringify(cuerpo);
+    for (const secuencia of SERPIENTES) {
+      expect(serializado).not.toContain(secuencia);
+    }
+  }
+
+  test('2.4 – error de código inválido no expone stack ni rutas', async () => {
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados: ['1inf25'] });
+    expect(res.status).toBe(400);
+    sinInfoInterna(res.body);
+  });
+
+  test('2.6 – error 413 no expone stack ni rutas', async () => {
+    const grande = 'x'.repeat(20 * 1024); // 20 kb
+    const res = await request(app)
+      .post('/habilitados')
+      .set('Content-Type', 'application/json')
+      .send(JSON.stringify({ aprobados: ['1INF25'], relleno: grande }));
+    expect(res.status).toBe(413);
+    sinInfoInterna(res.body);
+  });
+
+  test('2.7 – error de JSON malformado no expone stack ni rutas', async () => {
+    const res = await request(app)
+      .post('/habilitados')
+      .set('Content-Type', 'application/json')
+      .send('{no json');
+    expect(res.status).toBe(400);
+    sinInfoInterna(res.body);
+  });
+
+  test('3.1 – error interno 500 no expone stack ni rutas', async () => {
+    jest
+      .spyOn(repositorio, 'listar')
+      .mockImplementation(() => {
+        throw new Error('falla');
+      });
+
+    const res = await request(app)
+      .post('/habilitados')
+      .send({ aprobados: [] });
+
+    expect(res.status).toBe(500);
+    sinInfoInterna(res.body);
+
+    repositorio.listar.mockRestore();
+  });
+});

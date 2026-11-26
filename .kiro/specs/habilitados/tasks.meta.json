@@ -83,6 +83,102 @@
         "chatSessionId": "sess_32864bd4-2deb-493a-9738-d825210af9b4",
         "timestamp": 1795731073103
       }
+    ],
+    "4. Gate de cobertura": [
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731094987
+      },
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731184054
+      }
+    ],
+    "4.1 Añadir `coverageThreshold` a `jest.config.js`": [
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731097735
+      },
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731111914
+      }
+    ],
+    "4.2 Ejecutar cobertura y completar pruebas si falta": [
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731113879
+      },
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731154097
+      }
+    ],
+    "4.3 Ejecutar cobertura en el pipeline": [
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731156487
+      },
+      {
+        "executionId": "b1ede1c1-4a49-4602-9337-f952f6bb2f1d",
+        "chatSessionId": "sess_396b2d9d-ed25-4244-a9aa-9167a98e2865",
+        "timestamp": 1795731184009
+      }
+    ],
+    "5. Gate de SCA": [
+      {
+        "executionId": "1349def3-2c47-4982-b9ee-7121835f1e86",
+        "chatSessionId": "sess_3666900e-20b8-4b96-b5f0-4938d384fc00",
+        "timestamp": 1795731229519
+      },
+      {
+        "executionId": "1349def3-2c47-4982-b9ee-7121835f1e86",
+        "chatSessionId": "sess_3666900e-20b8-4b96-b5f0-4938d384fc00",
+        "timestamp": 1795731259367
+      }
+    ],
+    "5.1 Añadir job separado `audit` al workflow": [
+      {
+        "executionId": "1349def3-2c47-4982-b9ee-7121835f1e86",
+        "chatSessionId": "sess_3666900e-20b8-4b96-b5f0-4938d384fc00",
+        "timestamp": 1795731232870
+      },
+      {
+        "executionId": "1349def3-2c47-4982-b9ee-7121835f1e86",
+        "chatSessionId": "sess_3666900e-20b8-4b96-b5f0-4938d384fc00",
+        "timestamp": 1795731259182
+      }
+    ],
+    "6. Gate de secretos": [
+      {
+        "executionId": "0def0d14-2fce-459d-9881-ac0408f092f7",
+        "chatSessionId": "sess_47152d03-64d2-46f2-b9a4-9a7bf3c1a8da",
+        "timestamp": 1795731264907
+      },
+      {
+        "executionId": "0def0d14-2fce-459d-9881-ac0408f092f7",
+        "chatSessionId": "sess_47152d03-64d2-46f2-b9a4-9a7bf3c1a8da",
+        "timestamp": 1795731298869
+      }
+    ],
+    "6.1 Añadir job separado `secrets` al workflow": [
+      {
+        "executionId": "0def0d14-2fce-459d-9881-ac0408f092f7",
+        "chatSessionId": "sess_47152d03-64d2-46f2-b9a4-9a7bf3c1a8da",
+        "timestamp": 1795731267919
+      },
+      {
+        "executionId": "0def0d14-2fce-459d-9881-ac0408f092f7",
+        "chatSessionId": "sess_47152d03-64d2-46f2-b9a4-9a7bf3c1a8da",
+        "timestamp": 1795731298802
+      }
     ]
   }
 }

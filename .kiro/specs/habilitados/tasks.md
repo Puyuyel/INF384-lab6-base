@@ -63,25 +63,25 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
     - Ejecutar `npm test` y confirmar que toda la suite pasa
     - _Requisitos: 3.1, 3.2_
 
-- [ ] 4. Gate de cobertura
-  - [ ] 4.1 Añadir `coverageThreshold` a `jest.config.js`
+- [x] 4. Gate de cobertura
+  - [x] 4.1 Añadir `coverageThreshold` a `jest.config.js`
     - `coverageThreshold: { global: { lines: 80 } }` manteniendo el `collectCoverageFrom` existente
     - _Requisito: 4.1_
-  - [ ] 4.2 Ejecutar cobertura y completar pruebas si falta
+  - [x] 4.2 Ejecutar cobertura y completar pruebas si falta
     - Ejecutar `npm test -- --coverage`; si la cobertura de líneas es menor a 80 %, añadir tests para los caminos no cubiertos hasta alcanzar el umbral
     - _Requisito: 4.1_
-  - [ ] 4.3 Ejecutar cobertura en el pipeline
+  - [x] 4.3 Ejecutar cobertura en el pipeline
     - Modificar el paso de pruebas en `.github/workflows/ci.yml` a `npm test -- --coverage` para que Jest falle solo si el umbral no se cumple
     - _Requisito: 4.1_
 
-- [ ] 5. Gate de SCA
-  - [ ] 5.1 Añadir job separado `audit` al workflow
+- [x] 5. Gate de SCA
+  - [x] 5.1 Añadir job separado `audit` al workflow
     - Crear un job independiente `audit` en `.github/workflows/ci.yml` que se ejecute en `pull_request` y `push` a `main`; el job corre `npm ci` seguido de `npm audit --audit-level=high` (sin `continue-on-error`), bloqueante ante vulnerabilidades `high` o `critical`
     - Al ser un job separado, su fallo no oculta el resultado de los jobs de tests ni de los otros gates
     - _Requisito: 5.1_
 
-- [ ] 6. Gate de secretos
-  - [ ] 6.1 Añadir job separado `secrets` al workflow
+- [x] 6. Gate de secretos
+  - [x] 6.1 Añadir job separado `secrets` al workflow
     - Crear un job independiente `secrets` en `.github/workflows/ci.yml` con:
       - `actions/checkout` con `fetch-depth: 0` (necesario para escanear todo el historial)
       - `uses: gitleaks/gitleaks-action@v2` con `env: GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}`

@@ -88,8 +88,8 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
     - Bloqueante ante cualquier hallazgo según las reglas por defecto; al ser un job separado no oculta los resultados de los otros jobs
     - _Requisito: 6.1_
 
-- [ ] 7. Gate SAST opcional (CodeQL, solo avisa)
-  - [ ] 7.1 Añadir job separado `codeql` al workflow
+- [x] 7. Gate SAST opcional (CodeQL, solo avisa)
+  - [x] 7.1 Añadir job separado `codeql` al workflow
     - Crear un job independiente `codeql` con `continue-on-error: true` en `.github/workflows/ci.yml` para análisis CodeQL de JavaScript con el query suite `security-extended`; publicar hallazgos en la pestaña Security sin bloquear el pipeline
     - Al ser un job separado con `continue-on-error: true`, los hallazgos SAST solo avisan sin bloquear otros jobs
     - _Requisito: ninguno (extra opcional según diseño)_

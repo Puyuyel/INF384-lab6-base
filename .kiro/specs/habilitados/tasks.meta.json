@@ -179,6 +179,25 @@
         "chatSessionId": "sess_47152d03-64d2-46f2-b9a4-9a7bf3c1a8da",
         "timestamp": 1795731298802
       }
+    ],
+    "7.1 Añadir job separado `codeql` al workflow": [
+      {
+        "executionId": "93a9cfb6-0943-43fe-a6c2-8b74908e8490",
+        "chatSessionId": "sess_63507a87-f0f5-494e-b45c-8977513f5876",
+        "timestamp": 1795731485942
+      },
+      {
+        "executionId": "93a9cfb6-0943-43fe-a6c2-8b74908e8490",
+        "chatSessionId": "sess_63507a87-f0f5-494e-b45c-8977513f5876",
+        "timestamp": 1795731558936
+      }
+    ],
+    "7. Gate SAST opcional (CodeQL, solo avisa)": [
+      {
+        "executionId": "93a9cfb6-0943-43fe-a6c2-8b74908e8490",
+        "chatSessionId": "sess_63507a87-f0f5-494e-b45c-8977513f5876",
+        "timestamp": 1795731559027
+      }
     ]
   }
 }

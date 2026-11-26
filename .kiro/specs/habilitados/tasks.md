@@ -33,8 +33,8 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
     - Ejecutar `npm test` y confirmar que los tests de 1.1 pasan
     - _Requisitos: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
 
-- [ ] 2. Cálculo de habilitados y ruta `POST /habilitados`
-  - [ ] 2.1 Escribir tests del cálculo y del contrato del endpoint en `tests/habilitados.test.js`
+- [x] 2. Cálculo de habilitados y ruta `POST /habilitados`
+  - [x] 2.1 Escribir tests del cálculo y del contrato del endpoint en `tests/habilitados.test.js`
     - 1.2: `["1INF25","1INF27","1INF49"]` → 200 con exactamente 27 cursos, incluyendo `1INF29`, `1INF30`, `1INF31`, `1INF32`
     - 1.3: `aprobados: []` → 200 con 26 cursos, todos con `prerequisites: []`
     - 1.4: todos los códigos del catálogo como aprobados → 200 con `[]`
@@ -43,14 +43,14 @@ Implementación del endpoint `POST /habilitados` con enfoque TDD: primero los te
     - 1.1 (orden): ningún curso devuelto está en `aprobados`, todos los `prerequisites` de cada curso devuelto están en `aprobados`, orden por ciclo ascendente con `null` al final y por `id` ascendente dentro de cada grupo
     - Método no POST a `/habilitados` → 404
     - _Requisitos: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
-  - [ ] 2.2 Implementar `src/services/habilitados.js`
+  - [x] 2.2 Implementar `src/services/habilitados.js`
     - Función pura `calcularHabilitados(aprobados)`: `new Set(aprobados)` para deduplicar, obtener el catálogo solo con `repositorio.listar()`, filtrar con `!aprobados.has(curso.id) && curso.prerequisites.every(p => aprobados.has(p))`, ordenar por ciclo ascendente con `cycle: null` al final y luego por `id` ascendente; devolver objetos con las seis claves del contrato
     - No acceder a `data/cursos.json` de forma directa
     - _Requisitos: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
-  - [ ] 2.3 Completar la ruta `POST /habilitados`
+  - [x] 2.3 Completar la ruta `POST /habilitados`
     - Llamar a `calcularHabilitados` desde `src/routes/habilitados.js` y responder 200 con el arreglo ordenado
     - _Requisitos: 1.1, 1.6_
-  - [ ] 2.4 Verificar en verde
+  - [x] 2.4 Verificar en verde
     - Ejecutar `npm test` y confirmar que todos los tests de las tareas 1 y 2 pasan
     - _Requisitos: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
 

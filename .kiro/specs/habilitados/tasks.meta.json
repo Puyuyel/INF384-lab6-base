@@ -7,6 +7,46 @@
         "chatSessionId": "sess_856d897f-9600-4a8b-9971-af33aa81a647",
         "timestamp": 1795730689795
       }
+    ],
+    "2. Cálculo de habilitados y ruta `POST /habilitados`": [
+      {
+        "executionId": "d23e4cdb-4f04-4a62-a883-4801e96d9243",
+        "chatSessionId": "sess_33640b6d-11e5-47c8-87ff-011aca8dc04e",
+        "timestamp": 1795730875498
+      },
+      {
+        "executionId": "d23e4cdb-4f04-4a62-a883-4801e96d9243",
+        "chatSessionId": "sess_33640b6d-11e5-47c8-87ff-011aca8dc04e",
+        "timestamp": 1795730937676
+      }
+    ],
+    "2.1 Escribir tests del cálculo y del contrato del endpoint en `tests/habilitados.test.js`": [
+      {
+        "executionId": "d23e4cdb-4f04-4a62-a883-4801e96d9243",
+        "chatSessionId": "sess_33640b6d-11e5-47c8-87ff-011aca8dc04e",
+        "timestamp": 1795730940854
+      }
+    ],
+    "2.2 Implementar `src/services/habilitados.js`": [
+      {
+        "executionId": "d23e4cdb-4f04-4a62-a883-4801e96d9243",
+        "chatSessionId": "sess_33640b6d-11e5-47c8-87ff-011aca8dc04e",
+        "timestamp": 1795730941138
+      }
+    ],
+    "2.3 Completar la ruta `POST /habilitados`": [
+      {
+        "executionId": "d23e4cdb-4f04-4a62-a883-4801e96d9243",
+        "chatSessionId": "sess_33640b6d-11e5-47c8-87ff-011aca8dc04e",
+        "timestamp": 1795730941352
+      }
+    ],
+    "2.4 Verificar en verde": [
+      {
+        "executionId": "d23e4cdb-4f04-4a62-a883-4801e96d9243",
+        "chatSessionId": "sess_33640b6d-11e5-47c8-87ff-011aca8dc04e",
+        "timestamp": 1795730941520
+      }
     ]
   }
 }

@@ -12,5 +12,18 @@ app.get('/health', (req, res) => {
 });
 
 // Aquí se montará el router de cursos: app.use('/cursos', require('./routes/cursos'));
+app.use('/cursos', require('./routes/cursos'));
+
+// Middleware de manejo de errores (debe tener exactamente 4 parámetros).
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  const status = err.status || err.statusCode || 500;
+  const message =
+    process.env.NODE_ENV === 'production'
+      ? 'Error interno del servidor'
+      : err.message || 'Error interno del servidor';
+
+  res.status(status).json({ error: message });
+});
 
 module.exports = app;
